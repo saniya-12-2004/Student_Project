@@ -1,0 +1,304 @@
+﻿@model Student_Project.Models.Register
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <title>Register</title>
+    <style>
+        body {
+            background-color: #f5f7fa;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+            margin: 0;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            background-color: skyblue;
+            
+        }
+
+        h1 {
+            color: navy;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+       
+
+        .mb-3 {
+            margin-bottom: 20px !important; 
+        }
+    </style>
+</head>
+<body>
+    <form action="/Registration/Register/" method="post" onsubmit="return validateForm()">
+        <div class="form-container">
+            <h1>Sign Up</h1>
+
+
+            <div class="mb-3">
+                <label for="Sname">Name <span>*</span></label>
+                <input type="text" id="Sname" name="Sname" class="form-control"
+                       placeholder="Enter Name" required pattern="[A-Za-z\s]+"
+                       title="Only alphabets allowed">
+            </div>
+            <div class="mb-3">
+                <label for="Sname">Email<span>*</span></label>
+                <input type="email" id="Semail" name="Semail" class="form-control"
+                       placeholder="Enter Email" required
+                       pattern="\.[A-Za-z]{2,3,4}$"
+                       title="Email must contain with 2 to 4 letters after the dot">
+
+
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="password">Password <span>*</span></label>
+                    <input type="password" id="password" name="Spass" class="form-control"
+                           placeholder="Enter Password" required onkeyup="check()">
+                </div>
+                <div class="col">
+                    <label for="confirm_password">Confirm Password <span>*</span></label>
+                    <input type="password" id="confirm_password" name="Scpass" class="form-control"
+                           placeholder="Confirm Password" required onkeyup="check()">
+                    <span id="message"></span>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="mb-3">
+                <label for="Sphone">Contact No. <span>*</span></label>
+                <div class="d-flex">
+                    <select id="countryCode" name="countryCode" class="form-select" style="max-width:120px;" required>
+                        <option value="IN">+91 (India)</option>
+                        <option value="PK">+92 (Pakistan)</option>
+                        <option value="US">+1 (USA)</option>
+                        <option value="UK">+44 (UK)</option>
+                    </select>
+                    <input type="text" id="Sphone" name="Sphone" class="form-control ms-2"
+                           placeholder="Enter Number" required>
+                </div>
+            </div>
+
+            
+            <div class="mb-3">
+                <label>Gender <span>*</span></label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="male" name="Sgender" value="Male" required>
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="female" name="Sgender" value="Female">
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="others" name="Sgender" value="Others">
+                    <label class="form-check-label" for="others">Others</label>
+                </div>
+            </div>
+
+
+
+
+          
+            <div class="mb-3">
+                <label for="country">Country <span>*</span></label>
+                <select id="country" name="Scountry" class="form-select" required>
+                    <option value="">Select Country</option>
+                    <option value="India">India</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="USA">USA</option>
+                    <option value="UK">UK</option>
+                    <option value="Canada">Canada</option>
+                </select>
+            </div>
+
+           
+            <div class="mb-3">
+                <label for="state">State <span>*</span></label>
+                <select id="state" name="Sstate" class="form-select" required>
+                    <option value="">Select State</option>
+                </select>
+            </div>
+
+            
+            <div class="mb-3">
+                <label for="city">City <span>*</span></label>
+                <select id="city" name="Scity" class="form-select" required>
+                    <option value="">Select City</option>
+                </select>
+            </div>
+
+            
+            <div class="mb-3 form-check">
+                <input type="checkbox" id="terms" name="terms" class="form-check-input" required>
+                <label for="terms" class="form-check-label">I agree to the Terms & Conditions</label>
+            </div>
+
+            <div class="row mt-4 justify-content-center">
+                <div class="d-flex justify-content-center gap-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Sign Up</button>
+                    <button type="reset" class="btn btn-danger btn-lg px-5">Reset</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+
+
+
+<script>
+   
+    function check() {
+        if (document.getElementById('password').value ==
+            document.getElementById('confirm_password').value) {
+            document.getElementById('message').style.color = 'green';
+            document.getElementById('message').innerHTML = 'Password Matching';
+        } else {
+            document.getElementById('message').style.color = 'red';
+            document.getElementById('message').innerHTML = 'Password not matching';
+        }
+    }
+
+    
+    function validatePhone() {
+        var country = document.getElementById("countryCode").value;
+        var phone = document.getElementById("Sphone").value;
+        var regex;
+
+        if (country === "IN") {
+            regex = /^[7-9]\d{9}$/; 
+            if (!regex.test(phone)) {
+                alert("Invalid Indian number! Must be 10 digits starting with 7-9.");
+                return false;
+            }
+        } else if (country === "PK") {
+            regex = /^3\d{9}$/; 
+            if (!regex.test(phone)) {
+                alert("Invalid Pakistani number! Must start with 3 and be 10 digits.");
+                return false;
+            }
+        } else if (country === "US") {
+            regex = /^\d{10}$/; 
+            if (!regex.test(phone)) {
+                alert("Invalid US number! Must be 10 digits.");
+                return false;
+            }
+        } else if (country === "UK") {
+            regex = /^\d{10,11}$/; 
+            if (!regex.test(phone)) {
+                alert("Invalid UK number! Must be 10–11 digits.");
+                return false;
+            }
+        }
+        return true;
+    }
+
+    
+    function validateTerms() {
+        var terms = document.getElementById("terms");
+        if (!terms.checked) {
+            alert("Please agree to the Terms & Conditions before submitting.");
+            return false;
+        }
+        return true;
+    }
+
+    
+    const data = {
+        "India": {
+            "Maharashtra": ["Pune", "Mumbai", "Nagpur"],
+            "Karnataka": ["Bangalore", "Mysore"]
+        },
+        "Pakistan": {
+            "Punjab": ["Lahore", "Faisalabad"],
+            "Sindh": ["Karachi", "Hyderabad"]
+        },
+        "USA": {
+            "California": ["Los Angeles", "San Francisco"],
+            "Texas": ["Houston", "Dallas"]
+        },
+        "UK": {
+            "England": ["London", "Manchester"],
+            "Scotland": ["Edinburgh", "Glasgow"]
+        },
+        "Canada": {
+            "Ontario": ["Toronto", "Ottawa"],
+            "Quebec": ["Montreal", "Quebec City"]
+        }
+    };
+
+    
+    document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("country").addEventListener("change", function () {
+            let country = this.value;
+            let stateSelect = document.getElementById("state");
+            let citySelect = document.getElementById("city");
+
+            stateSelect.innerHTML = '<option value="">Select State</option>';
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            if (country && data[country]) {
+                Object.keys(data[country]).forEach(function (state) {
+                    let option = document.createElement("option");[]
+                    option.value = state;
+                    option.text = state;
+                    stateSelect.add(option);
+                });
+            }
+        });
+
+       
+        document.getElementById("state").addEventListener("change", function () {
+            let country = document.getElementById("country").value;
+            let state = this.value;
+            let citySelect = document.getElementById("city");
+
+            citySelect.innerHTML = '<option value="">Select City</option>';
+
+            if (country && state && data[country][state]) {
+                data[country][state].forEach(function (city) {
+                    let option = document.createElement("option");
+                    option.value = city;
+                    option.text = city;
+                    citySelect.add(option);
+                });
+            }
+        });
+    });
+
+   
+    function validateForm() {
+        if (!validatePhone()) return false;
+        if (!validateTerms()) return false;
+
+        var pass = document.getElementById('password').value;
+        var cpass = document.getElementById('confirm_password').value;
+        if (pass !== cpass) {
+            alert("Passwords do not match!");
+            return false;
+        }
+
+        return true; 
+    }
+</script>
+    </body>
+</html>
+
+

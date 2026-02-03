@@ -1,0 +1,160 @@
+﻿@model Student_Project.Models.Register
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+    <title>Edit Student</title>
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: navy;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        span {
+            color: red;
+        }
+
+        .mb-3 {
+            margin-bottom: 20px !important;
+        }
+    </style>
+</head>
+<body>
+    <form action="/Registration/Edit" method="post" onsubmit="return validateForm()">
+        <div class="form-container">
+            <h1>Edit Student</h1>
+
+            
+            <input type="hidden" id="Sid" name="Sid" value="@Model.Sid" />
+
+            
+            <div class="mb-3">
+                <label for="Sname">Name <span>*</span></label>
+                <input type="text" id="Sname" name="Sname" class="form-control"
+                       placeholder="Enter Name" required pattern="[A-Za-z\s]+"
+                       title="Only alphabets allowed" value="@Model.Sname" />
+            </div>
+
+            
+            <div class="mb-3">
+                <label for="Semail">Email <span>*</span></label>
+                <input type="email" id="Semail" name="Semail" class="form-control"
+                       placeholder="Enter Email" required value="@Model.Semail" />
+            </div>
+
+            
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="password">Password <span>*</span></label>
+                    <input type="password" id="password" name="Spass" class="form-control"
+                           placeholder="Enter Password" required onkeyup="check()" value="@Model.Spass" />
+                </div>
+                <div class="col">
+                    <label for="confirm_password">Confirm Password <span>*</span></label>
+                    <input type="password" id="confirm_password" name="Scpass" class="form-control"
+                           placeholder="Confirm Password" required onkeyup="check()" value="@Model.Scpass" />
+                    <span id="message"></span>
+                </div>
+            </div>
+
+           
+            <div class="mb-3">
+                <label for="Sphone">Contact No. <span>*</span></label>
+                <div class="d-flex">
+                    <select id="countryCode" name="countryCode" class="form-select" style="max-width:120px;" required>
+                        <option value="IN">+91 (India)</option>
+                        <option value="PK">+92 (Pakistan)</option>
+                        <option value="US">+1 (USA)</option>
+                        <option value="UK">+44 (UK)</option>
+                    </select>
+                    <input type="text" id="Sphone" name="Sphone" class="form-control ms-2"
+                           placeholder="Enter Number" value="@Model.Sphone" required />
+                </div>
+            </div>
+
+            
+            <div class="mb-3">
+                <label>Gender <span>*</span></label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="male" name="Sgender" value="Male" @(Model.Sgender == "Male" ? "checked" : "") />
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="female" name="Sgender" value="Female" @(Model.Sgender == "Female" ? "checked" : "") />
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" id="others" name="Sgender" value="Others" @(Model.Sgender == "Others" ? "checked" : "") />
+                    <label class="form-check-label" for="others">Others</label>
+                </div>
+            </div>
+
+           
+            <div class="mb-3">
+                <label for="country">Country <span>*</span></label>
+                <select id="country" name="Scountry" class="form-select" required>
+                    <option value="">Select Country</option>
+                    <option value="India" @(Model.Scountry == "India" ? "selected" : "")>India</option>
+                    <option value="Pakistan" @(Model.Scountry == "Pakistan" ? "selected" : "")>Pakistan</option>
+                    <option value="USA" @(Model.Scountry == "USA" ? "selected" : "")>USA</option>
+                    <option value="UK" @(Model.Scountry == "UK" ? "selected" : "")>UK</option>
+                    <option value="Canada" @(Model.Scountry == "Canada" ? "selected" : "")>Canada</option>
+                </select>
+            </div>
+
+           
+            <div class="mb-3">
+                <label for="state">State <span>*</span></label>
+                <input type="text" id="state" name="Sstate" class="form-control" value="@Model.Sstate" required />
+            </div>
+
+           
+            <div class="mb-3">
+                <label for="city">City <span>*</span></label>
+                <input type="text" id="city" name="Scity" class="form-control" value="@Model.Scity" required />
+            </div>
+
+           
+          
+            <div class="row mt-4 justify-content-center">
+                <div class="d-flex justify-content-center gap-4">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">Update</button>
+                    <button type="reset" class="btn btn-danger btn-lg px-5">Reset</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
